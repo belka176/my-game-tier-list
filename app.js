@@ -211,6 +211,7 @@ let view = 'home',
 const pageSize = 48;
 let rankConfig = freshRanks(),
   tiers = emptyTiers(rankConfig);
+let tierLabelWidth = null;
 let saved = [];
 try {
   saved = JSON.parse(localStorage.getItem('gametier-lists') || '[]');
@@ -400,6 +401,7 @@ function create(genre = 'Все игры') {
   currentPage = 1;
   rankConfig = freshRanks();
   tiers = emptyTiers(rankConfig);
+  tierLabelWidth = null;
   $('#list-title').value = genre === 'Все игры' ? 'Мой тир-лист игр' : `Лучшие ${genre}`;
   filter = genre;
   renderFilters();
@@ -506,10 +508,15 @@ function renderGames() {
 }
 
 function renderTiers() {
+  $('#tiers').style.setProperty('--tier-label-width', tierLabelWidth ? `${tierLabelWidth}px` : '');
   $('#tiers').innerHTML = rankConfig.map(rank => `
     <div class="tier" data-rank="${escapeHtml(rank.id)}">
       <div class="tier-label" style="background:${rank.color}">
         <strong>${escapeHtml(rank.name)}</strong><small>${escapeHtml(rank.label)}</small>
+        <span class="tier-label-resize" role="separator" tabindex="0"
+          aria-label="Ширина цветной колонки рангов" aria-orientation="vertical"
+          aria-valuemin="48" aria-valuemax="320"
+          aria-valuenow="${tierLabelWidth || 78}" title="Потяни, чтобы изменить ширину"></span>
       </div>
       <div class="tier-content">
         ${(tiers[rank.id] || []).map(id => {
@@ -521,7 +528,49 @@ function renderTiers() {
         }).join('')}
       </div>
     </div>`).join('');
+  const width = Math.round($('#tiers').querySelector('.tier-label')?.getBoundingClientRect().width || 78);
+  $('#tiers').querySelectorAll('.tier-label-resize').forEach(handle => {
+    handle.setAttribute('aria-valuenow', width);
+  });
 }
+
+function setTierLabelWidth(value) {
+  const max = Math.min(320, Math.max(48, Math.floor($('#tiers').clientWidth * 0.6)));
+  tierLabelWidth = Math.max(48, Math.min(max, Math.round(value)));
+  $('#tiers').style.setProperty('--tier-label-width', `${tierLabelWidth}px`);
+  $('#tiers').querySelectorAll('.tier-label-resize').forEach(handle => {
+    handle.setAttribute('aria-valuenow', tierLabelWidth);
+  });
+}
+
+let resizingTierLabel = null;
+$('#tiers').addEventListener('pointerdown', event => {
+  const handle = event.target.closest('.tier-label-resize');
+  if (!handle) return;
+  event.preventDefault();
+  resizingTierLabel = {
+    pointerId: event.pointerId,
+    startX: event.clientX,
+    startWidth: handle.closest('.tier-label').getBoundingClientRect().width,
+  };
+  handle.setPointerCapture(event.pointerId);
+});
+$('#tiers').addEventListener('pointermove', event => {
+  if (!resizingTierLabel || resizingTierLabel.pointerId !== event.pointerId) return;
+  setTierLabelWidth(resizingTierLabel.startWidth + event.clientX - resizingTierLabel.startX);
+});
+for (const name of ['pointerup', 'pointercancel']) {
+  $('#tiers').addEventListener(name, event => {
+    if (resizingTierLabel?.pointerId === event.pointerId) resizingTierLabel = null;
+  });
+}
+$('#tiers').addEventListener('keydown', event => {
+  if (!event.target.classList.contains('tier-label-resize')) return;
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  const width = event.target.closest('.tier-label').getBoundingClientRect().width;
+  setTierLabelWidth(width + (event.key === 'ArrowRight' ? 1 : -1) * (event.shiftKey ? 25 : 10));
+});
 
 function put(id, rank) {
   for (const r of Object.keys(tiers)) tiers[r] = tiers[r].filter(x => x !== id);
@@ -645,6 +694,8 @@ document.addEventListener('click', e => {
     const item = saved.find(s => s.id === open.dataset.open);
     currentId = item.id;
     rankConfig = ranksFromSaved(item);
+    tierLabelWidth = Number.isFinite(Number(item.tierLabelWidth)) && Number(item.tierLabelWidth) >= 48
+      ? Number(item.tierLabelWidth) : null;
     tiers = structuredClone(item.tiers);
     for (const rank of rankConfig) tiers[rank.id] ??= [];
     $('#list-title').value = item.title;
@@ -729,6 +780,7 @@ function saveTier(status) {
     id: currentId || String(Date.now()),
     title,
     ranks: structuredClone(rankConfig),
+    tierLabelWidth,
     tiers: structuredClone(tiers),
     date: new Date().toLocaleDateString('ru-RU'),
     status

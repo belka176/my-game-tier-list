@@ -7,3 +7,13 @@
 .tier-picker{flex-wrap:wrap}.tier-picker button{min-width:42px}
 .game-grid{align-items:start}.game-card{display:block;width:100%;height:auto;align-self:start;vertical-align:top}.game-meta{min-width:0;gap:8px}.game-meta span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.game-meta span:last-child{text-align:right}
 @media(max-width:700px){.rank-edit-row{grid-template-columns:42px 1fr auto}.rank-edit-row label:nth-of-type(2){grid-column:1/-1}.rank-dialog-actions{align-items:stretch;flex-direction:column}.rank-dialog-actions button{width:100%}}
+
+/* Drag the edge of any colored rank label to resize the whole label column. */
+.tier-label{position:relative;flex-basis:min(var(--tier-label-width,78px),60%);min-width:0;padding:0 10px 0 6px}
+.tier-label strong,.tier-label small{max-width:100%}
+.tier-content{flex:1;min-width:0}
+.tier-label-resize{position:absolute;z-index:2;top:0;right:-6px;width:12px;height:100%;cursor:col-resize;touch-action:none}
+.tier-label-resize::after{content:"";position:absolute;top:50%;left:5px;width:2px;height:28px;max-height:60%;border-radius:2px;background:#20211e99;transform:translateY(-50%)}
+.tier-label-resize:hover::after,.tier-label-resize:focus-visible::after{width:3px;background:#20211e}
+.tier-label-resize:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media(max-width:500px){.tier-label{flex-basis:min(var(--tier-label-width,49px),60%)}}
