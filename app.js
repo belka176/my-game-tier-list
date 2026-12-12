@@ -148,7 +148,7 @@ for (const game of games) {
   if (!appId) continue;
   game.steamAppId = appId;
   game.steamRank = steamRankById.get(String(appId)) || null;
-  if (mappedId) game.cover = `https://cdn.cloudflare.steamstatic.com/steam/apps/${appId}/library_600x900.jpg`
+  // Keep a supplied cover (for example PRAGMATA's official Capcom artwork).
 }
 const preferredSteamGames = new Map();
 for (const game of games)
@@ -237,27 +237,29 @@ const cover = g => {
 const coverFallback = g => g.genre === 'Дополнения' && g.parentId ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${g.parentId}/library_600x900.jpg` : '';
 
 function fallbackCover(img) {
-  if (!img.dataset.fallbackTried && img.dataset.fallback) {
-    img.dataset.fallbackTried = '1';
-    img.src = img.dataset.fallback;
-    return
+  const id = img.dataset.game || img.closest('[data-game]')?.dataset.game;
+  const game = games.find(item => String(item.id) === String(id)) ||
+    games.find(item => item.name === img.alt);
+  const candidates = [img.dataset.fallback];
+  if (game?.steamAppId) {
+    candidates.push(`https://cdn.cloudflare.steamstatic.com/steam/apps/${game.steamAppId}/library_600x900.jpg`);
+    candidates.push(`https://cdn.cloudflare.steamstatic.com/steam/apps/${game.steamAppId}/header.jpg`);
+  }
+  if (game?.parentId) {
+    candidates.push(`https://cdn.cloudflare.steamstatic.com/steam/apps/${game.parentId}/library_600x900.jpg`);
+    candidates.push(`https://cdn.cloudflare.steamstatic.com/steam/apps/${game.parentId}/header.jpg`);
+  }
+  const tried = (img.dataset.triedCovers || '').split('|').filter(Boolean);
+  tried.push(img.getAttribute('src'));
+  img.dataset.triedCovers = tried.join('|');
+  const next = candidates.find(url => url && !tried.includes(url));
+  if (next) {
+    img.src = next;
+    return;
   }
   img.closest('.cover')?.classList.add('cover-missing');
   img.remove()
 }
-document.addEventListener('error', event => {
-  const img = event.target;
-  if (!(img instanceof HTMLImageElement) || !img.closest('#games')) return;
-  const card = img.closest('[data-game]'),
-    game = card && games.find(item => String(item.id) === String(card.dataset.game));
-  if (!game || game.genre !== 'Дополнения' || img.dataset.fallbackTried) return;
-  const fallback = coverFallback(game);
-  if (!fallback) return;
-  event.stopImmediatePropagation();
-  img.dataset.fallbackTried = '1';
-  img.onerror = () => fallbackCover(img);
-  img.src = fallback
-}, true);
 let profileData = {
   name: 'Player one',
   avatar: ''
@@ -483,7 +485,7 @@ function renderGames() {
       aria-label="${escapeHtml(g.name)} — подробности и добавление">
       <div class="cover">
         <img src="${cover(g)}" alt="${escapeHtml(g.name)}" loading="lazy"
-          onerror="this.closest('.cover').classList.add('cover-missing');this.remove()">
+          onerror="fallbackCover(this)">
         <span class="rating">${g.steamRank ? `TOP ${g.steamRank}` : (Number(g.rating) > 0 ? g.rating : '—')}</span>
         <span class="add">＋</span>
       </div>
@@ -860,7 +862,7 @@ function renderStatusCollection() {
   $('#status-empty').hidden = Boolean(visible.length);
   library.innerHTML = visible.map(({ game, status }) => `
     <article class="status-card">
-      <img src="${cover(game)}" alt="${escapeHtml(game.name)}" onerror="this.remove()">
+      <img src="${cover(game)}" alt="${escapeHtml(game.name)}" onerror="fallbackCover(this)">
       <div>
         <strong>${escapeHtml(game.name)}</strong>
         <span>${escapeHtml(game.genre)} · ${game.year || 'год не указан'}</span>

@@ -27,6 +27,12 @@ NON_GAME_NAME = re.compile(
 )
 
 
+def clean_title(value):
+    # Some Steam titles contain a replacement character where a trademark was lost.
+    title = re.sub(r"\s+", " ", str(value).replace("\ufffd", "")).strip()
+    return re.sub(r"\s+([:!?,])", r"\1", title)
+
+
 def load_env():
     path = ROOT / ".env"
     if path.exists():
@@ -102,7 +108,7 @@ def year(data):
 def convert(app, data, minimum):
     if data.get("type") != "game":
         return None, "not a game"
-    name = (data.get("name") or app.get("name") or "").strip()
+    name = clean_title(data.get("name") or app.get("name") or "")
     if not name or NON_GAME_NAME.search(name):
         return None, "demo, test or non-game content"
     if data.get("release_date", {}).get("coming_soon"):
@@ -136,6 +142,8 @@ def main():
         parser.error("limit must be positive; delay and minimum must be nonnegative")
 
     stored = load_games()  # Fail before any write if the old catalog cannot be read.
+    for game in stored:
+        game["name"] = clean_title(game["name"])
     by_id = {int(game["steamAppId"]): game for game in stored if game.get("steamAppId")}
     state = load_state()
     load_env()
@@ -151,7 +159,7 @@ def main():
         start = args.last_appid if args.last_appid is not None else int(state.get("lastAppId", 0))
         apps, more, cursor = app_list(key, args.limit, start)
 
-    failed = []
+    failed = [] if args.retry_failed else list(state.get("failed", []))
     for index, app in enumerate(apps):
         appid = int(app["appid"])
         if appid in by_id:
@@ -166,10 +174,20 @@ def main():
                 by_id[appid] = game
             print(f"{appid}: {data.get('name') or app.get('name')} - {result}")
         except Exception as error:
-            failed.append(appid)
+            if appid not in failed:
+                failed.append(appid)
             print(f"{appid}: error - {error}")
         if index + 1 < len(apps):
             time.sleep(args.delay_ms / 1000)
+
+        if not args.retry_failed and (index + 1) % 25 == 0:
+            checkpoint = sorted(by_id.values(), key=lambda item: (
+                -int(item.get("popularity", 0)), item["name"].casefold(),
+            ))
+            save(checkpoint, {
+                "lastAppId": appid, "failed": failed, "hasMore": more,
+                "updatedAt": time.strftime("%Y-%m-%dT%H:%M:%S"),
+            })
 
     games = sorted(by_id.values(), key=lambda item: (
         -int(item.get("popularity", 0)), item["name"].casefold(),

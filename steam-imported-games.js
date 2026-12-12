@@ -65,6 +65,19 @@ const steamImportedGames = [
     "steamAppId": 220
   },
   {
+    "id": 12210,
+    "name": "Grand Theft Auto IV: The Complete Edition",
+    "genre": "Другое",
+    "year": 2020,
+    "studio": "Rockstar North, Rockstar Toronto",
+    "rating": 9.0,
+    "popularity": 189487,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/12210/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 12210
+  },
+  {
     "id": 400,
     "name": "Portal",
     "genre": "Другое",
@@ -156,6 +169,45 @@ const steamImportedGames = [
     "steamAppId": 8870
   },
   {
+    "id": 20900,
+    "name": "The Witcher: Enhanced Edition Director's Cut",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "CD PROJEKT RED",
+    "rating": 8.6,
+    "popularity": 83603,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/20900/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 20900
+  },
+  {
+    "id": 20920,
+    "name": "The Witcher 2: Assassins of Kings Enhanced Edition",
+    "genre": "Другое",
+    "year": 2012,
+    "studio": "CD PROJEKT RED",
+    "rating": 8.8,
+    "popularity": 82509,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/20920/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 20920
+  },
+  {
+    "id": 17390,
+    "name": "SPORE™",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Maxis™",
+    "rating": 8.4,
+    "popularity": 67776,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/17390/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 17390
+  },
+  {
     "id": 500,
     "name": "Left 4 Dead",
     "genre": "Другое",
@@ -234,6 +286,58 @@ const steamImportedGames = [
     "steamAppId": 1250
   },
   {
+    "id": 12200,
+    "name": "Bully: Scholarship Edition",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Rockstar New England",
+    "rating": 7.2,
+    "popularity": 38451,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/12200/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 12200
+  },
+  {
+    "id": 10180,
+    "name": "Call of Duty®: Modern Warfare® 2 (2009)",
+    "genre": "Другое",
+    "year": 2009,
+    "studio": "Infinity Ward",
+    "rating": 8.6,
+    "popularity": 36244,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/10180/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 10180
+  },
+  {
+    "id": 17410,
+    "name": "Mirror's Edge™",
+    "genre": "Другое",
+    "year": 2009,
+    "studio": "DICE",
+    "rating": 8.1,
+    "popularity": 31461,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/17410/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 17410
+  },
+  {
+    "id": 19680,
+    "name": "Alice: Madness Returns",
+    "genre": "Другое",
+    "year": 2011,
+    "studio": "Spicy Horse Games",
+    "rating": 7.5,
+    "popularity": 28773,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/19680/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 19680
+  },
+  {
     "id": 4700,
     "name": "Total War: MEDIEVAL II – Definitive Edition",
     "genre": "Другое",
@@ -286,6 +390,45 @@ const steamImportedGames = [
     "steamAppId": 7670
   },
   {
+    "id": 15100,
+    "name": "Assassin's Creed™: Director's Cut Edition",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Ubisoft Montreal",
+    "rating": 7.9,
+    "popularity": 24264,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/15100/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 15100
+  },
+  {
+    "id": 17470,
+    "name": "Dead Space (2008)",
+    "genre": "Другое",
+    "year": 2009,
+    "studio": "EA Redwood Shores",
+    "rating": 8.7,
+    "popularity": 23181,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/17470/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 17470
+  },
+  {
+    "id": 16900,
+    "name": "GROUND BRANCH",
+    "genre": "Другое",
+    "year": 2026,
+    "studio": "BlackFoot Studios, MicroProse Software",
+    "rating": 0,
+    "popularity": 22864,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/16900/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 16900
+  },
+  {
     "id": 7940,
     "name": "Call of Duty® 4: Modern Warfare® (2007)",
     "genre": "Другое",
@@ -297,6 +440,19 @@ const steamImportedGames = [
     "source": "steam-import",
     "catalogSource": "steam-import",
     "steamAppId": 7940
+  },
+  {
+    "id": 10500,
+    "name": "Total War: EMPIRE – Definitive Edition",
+    "genre": "Другое",
+    "year": 2009,
+    "studio": "CREATIVE ASSEMBLY, Feral Interactive (Mac), Feral Interactive (Linux)",
+    "rating": 9.0,
+    "popularity": 21608,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/10500/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 10500
   },
   {
     "id": 80,
@@ -338,6 +494,32 @@ const steamImportedGames = [
     "steamAppId": 130
   },
   {
+    "id": 19900,
+    "name": "Far Cry® 2",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Ubisoft Montreal",
+    "rating": 8.5,
+    "popularity": 17702,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/19900/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 19900
+  },
+  {
+    "id": 10680,
+    "name": "Aliens vs. Predator™",
+    "genre": "Другое",
+    "year": 2010,
+    "studio": "Rebellion",
+    "rating": 6.8,
+    "popularity": 16513,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/10680/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 10680
+  },
+  {
     "id": 300,
     "name": "Day of Defeat: Source",
     "genre": "Другое",
@@ -349,6 +531,19 @@ const steamImportedGames = [
     "source": "steam-import",
     "catalogSource": "steam-import",
     "steamAppId": 300
+  },
+  {
+    "id": 17460,
+    "name": "Mass Effect (2007)",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "BioWare",
+    "rating": 8.9,
+    "popularity": 14920,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/17460/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 17460
   },
   {
     "id": 6000,
@@ -364,6 +559,19 @@ const steamImportedGames = [
     "steamAppId": 6000
   },
   {
+    "id": 17480,
+    "name": "Command & Conquer™ Red Alert™ 3",
+    "genre": "Другое",
+    "year": 2009,
+    "studio": "EA Los Angeles",
+    "rating": 8.2,
+    "popularity": 14762,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/17480/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 17480
+  },
+  {
     "id": 570,
     "name": "Dota 2",
     "genre": "Другое",
@@ -375,6 +583,19 @@ const steamImportedGames = [
     "source": "steam-import",
     "catalogSource": "steam-import",
     "steamAppId": 570
+  },
+  {
+    "id": 21090,
+    "name": "F.E.A.R.",
+    "genre": "Другое",
+    "year": 2010,
+    "studio": "Monolith Productions, Inc., Timegate",
+    "rating": 8.8,
+    "popularity": 14332,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/21090/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 21090
   },
   {
     "id": 2310,
@@ -429,6 +650,19 @@ const steamImportedGames = [
     "steamAppId": 6910
   },
   {
+    "id": 21000,
+    "name": "LEGO® Batman™: The Videogame",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Traveller's Tales",
+    "rating": 8.0,
+    "popularity": 13194,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/21000/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 21000
+  },
+  {
     "id": 9480,
     "name": "Saints Row 2",
     "genre": "Другое",
@@ -442,6 +676,19 @@ const steamImportedGames = [
     "steamAppId": 9480
   },
   {
+    "id": 12140,
+    "name": "Max Payne",
+    "genre": "Другое",
+    "year": 2011,
+    "studio": "Remedy Entertainment",
+    "rating": 8.9,
+    "popularity": 12970,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/12140/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 12140
+  },
+  {
     "id": 3480,
     "name": "Peggle Deluxe",
     "genre": "Другое",
@@ -453,6 +700,32 @@ const steamImportedGames = [
     "source": "steam-import",
     "catalogSource": "steam-import",
     "steamAppId": 3480
+  },
+  {
+    "id": 10150,
+    "name": "Prototype™",
+    "genre": "Другое",
+    "year": 2009,
+    "studio": "Radical Entertainment",
+    "rating": 7.9,
+    "popularity": 12823,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/10150/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 10150
+  },
+  {
+    "id": 12150,
+    "name": "Max Payne 2: The Fall of Max Payne",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Remedy Entertainment",
+    "rating": 8.6,
+    "popularity": 12545,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/12150/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 12150
   },
   {
     "id": 3830,
@@ -507,6 +780,19 @@ const steamImportedGames = [
     "steamAppId": 6020
   },
   {
+    "id": 13520,
+    "name": "Far Cry®",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Crytek Studios",
+    "rating": 8.9,
+    "popularity": 11318,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/13520/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 13520
+  },
+  {
     "id": 320,
     "name": "Half-Life 2: Deathmatch",
     "genre": "Другое",
@@ -559,6 +845,19 @@ const steamImportedGames = [
     "steamAppId": 2630
   },
   {
+    "id": 12900,
+    "name": "AudioSurf",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Dylan Fitterer",
+    "rating": 8.5,
+    "popularity": 8913,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/12900/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 12900
+  },
+  {
     "id": 4570,
     "name": "Warhammer 40,000: Dawn of War - Anniversary Edition (Classic)",
     "genre": "Другое",
@@ -585,6 +884,19 @@ const steamImportedGames = [
     "steamAppId": 4920
   },
   {
+    "id": 12130,
+    "name": "Manhunt",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Rockstar North",
+    "rating": 7.5,
+    "popularity": 8651,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/12130/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 12130
+  },
+  {
     "id": 2320,
     "name": "Quake II",
     "genre": "Другое",
@@ -596,6 +908,19 @@ const steamImportedGames = [
     "source": "steam-import",
     "catalogSource": "steam-import",
     "steamAppId": 2320
+  },
+  {
+    "id": 15620,
+    "name": "Warhammer 40,000: Dawn of War II - Anniversary Edition (Classic)",
+    "genre": "Другое",
+    "year": 2009,
+    "studio": "Relic Entertainment, Feral Interactive (Mac/Linux)",
+    "rating": 8.5,
+    "popularity": 8234,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/15620/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 15620
   },
   {
     "id": 9010,
@@ -624,6 +949,19 @@ const steamImportedGames = [
     "steamAppId": 8500
   },
   {
+    "id": 21100,
+    "name": "F.E.A.R. 3",
+    "genre": "Другое",
+    "year": 0,
+    "studio": "Day 1 Studios",
+    "rating": 7.4,
+    "popularity": 7481,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/21100/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 21100
+  },
+  {
     "id": 2620,
     "name": "Call of Duty® (2003)",
     "genre": "Другое",
@@ -637,6 +975,19 @@ const steamImportedGames = [
     "steamAppId": 2620
   },
   {
+    "id": 12220,
+    "name": "Grand Theft Auto: Episodes from Liberty City",
+    "genre": "Другое",
+    "year": 2010,
+    "studio": "Rockstar North / Toronto",
+    "rating": 0,
+    "popularity": 7201,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/12220/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 12220
+  },
+  {
     "id": 20,
     "name": "Team Fortress Classic",
     "genre": "Другое",
@@ -648,6 +999,19 @@ const steamImportedGames = [
     "source": "steam-import",
     "catalogSource": "steam-import",
     "steamAppId": 20
+  },
+  {
+    "id": 12360,
+    "name": "FlatOut: Ultimate Carnage Collector's Edition",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Bugbear Entertainment, ZOOM Platform Media, Jordan Freeman Group",
+    "rating": 7.9,
+    "popularity": 7042,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/12360/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 12360
   },
   {
     "id": 8000,
@@ -674,6 +1038,19 @@ const steamImportedGames = [
     "source": "steam-import",
     "catalogSource": "steam-import",
     "steamAppId": 3330
+  },
+  {
+    "id": 21130,
+    "name": "LEGO® Harry Potter: Years 1-4",
+    "genre": "Другое",
+    "year": 2010,
+    "studio": "TT Games",
+    "rating": 7.9,
+    "popularity": 6494,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/21130/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 21130
   },
   {
     "id": 3320,
@@ -715,6 +1092,19 @@ const steamImportedGames = [
     "steamAppId": 8140
   },
   {
+    "id": 20500,
+    "name": "Red Faction Guerrilla Steam Edition",
+    "genre": "Другое",
+    "year": 2009,
+    "studio": "Volition, Reactor Zero, THQ Nordic",
+    "rating": 8.2,
+    "popularity": 6180,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/20500/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 20500
+  },
+  {
     "id": 6220,
     "name": "FlatOut",
     "genre": "Другое",
@@ -741,6 +1131,19 @@ const steamImportedGames = [
     "steamAppId": 3910
   },
   {
+    "id": 16450,
+    "name": "F.E.A.R. 2: Project Origin",
+    "genre": "Другое",
+    "year": 2009,
+    "studio": "Monolith",
+    "rating": 7.9,
+    "popularity": 5731,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/16450/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 16450
+  },
+  {
     "id": 7000,
     "name": "Tomb Raider: Legend",
     "genre": "Другое",
@@ -754,6 +1157,45 @@ const steamImportedGames = [
     "steamAppId": 7000
   },
   {
+    "id": 13570,
+    "name": "Tom Clancy's Splinter Cell Chaos Theory®",
+    "genre": "Другое",
+    "year": 2005,
+    "studio": "Ubisoft Montreal",
+    "rating": 9.2,
+    "popularity": 5516,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/13570/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 13570
+  },
+  {
+    "id": 15120,
+    "name": "Tom Clancy's Rainbow Six® Vegas 2",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Ubisoft Montreal",
+    "rating": 7.8,
+    "popularity": 5431,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/15120/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 15120
+  },
+  {
+    "id": 13600,
+    "name": "Prince of Persia®: The Sands of Time",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Kudosoft",
+    "rating": 8.9,
+    "popularity": 5236,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/13600/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 13600
+  },
+  {
     "id": 2870,
     "name": "X Rebirth",
     "genre": "Другое",
@@ -765,6 +1207,32 @@ const steamImportedGames = [
     "source": "steam-import",
     "catalogSource": "steam-import",
     "steamAppId": 2870
+  },
+  {
+    "id": 11450,
+    "name": "Overlord™",
+    "genre": "Другое",
+    "year": 2007,
+    "studio": "Triumph Studios",
+    "rating": 8.1,
+    "popularity": 5065,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/11450/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 11450
+  },
+  {
+    "id": 10220,
+    "name": "Postal III",
+    "genre": "Другое",
+    "year": 2012,
+    "studio": "Trashmasters, Zoom Platform",
+    "rating": 2.4,
+    "popularity": 4905,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/10220/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 10220
   },
   {
     "id": 4560,
@@ -804,6 +1272,19 @@ const steamImportedGames = [
     "source": "steam-import",
     "catalogSource": "steam-import",
     "steamAppId": 60
+  },
+  {
+    "id": 18500,
+    "name": "Defense Grid: The Awakening",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Hidden Path Entertainment",
+    "rating": 8.1,
+    "popularity": 4564,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/18500/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 18500
   },
   {
     "id": 30,
@@ -871,6 +1352,58 @@ const steamImportedGames = [
     "steamAppId": 6030
   },
   {
+    "id": 15170,
+    "name": "Heroes of Might & Magic V",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Nival",
+    "rating": 7.7,
+    "popularity": 4065,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/15170/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 15170
+  },
+  {
+    "id": 13500,
+    "name": "Prince of Persia: Warrior Within™",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Ubisoft",
+    "rating": 8.3,
+    "popularity": 4055,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/13500/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 13500
+  },
+  {
+    "id": 12810,
+    "name": "Overlord II",
+    "genre": "Другое",
+    "year": 2009,
+    "studio": "Triumph Studios",
+    "rating": 7.9,
+    "popularity": 4038,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/12810/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 12810
+  },
+  {
+    "id": 12320,
+    "name": "Sacred Gold",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Studio II",
+    "rating": 7.4,
+    "popularity": 4037,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/12320/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 12320
+  },
+  {
     "id": 8800,
     "name": "Civilization IV: Beyond the Sword",
     "genre": "Другое",
@@ -884,6 +1417,19 @@ const steamImportedGames = [
     "steamAppId": 8800
   },
   {
+    "id": 13560,
+    "name": "Tom Clancy's Splinter Cell®",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Ubisoft",
+    "rating": 9.1,
+    "popularity": 3935,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/13560/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 13560
+  },
+  {
     "id": 7520,
     "name": "Two Worlds II HD",
     "genre": "Другое",
@@ -895,6 +1441,19 @@ const steamImportedGames = [
     "source": "steam-import",
     "catalogSource": "steam-import",
     "steamAppId": 7520
+  },
+  {
+    "id": 17330,
+    "name": "Crysis Warhead®",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Crytek",
+    "rating": 8.4,
+    "popularity": 3854,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/17330/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 17330
   },
   {
     "id": 6850,
@@ -921,6 +1480,19 @@ const steamImportedGames = [
     "source": "steam-import",
     "catalogSource": "steam-import",
     "steamAppId": 2270
+  },
+  {
+    "id": 19980,
+    "name": "Prince of Persia®",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Ubisoft Montreal",
+    "rating": 8.2,
+    "popularity": 3794,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/19980/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 19980
   },
   {
     "id": 3020,
@@ -1053,6 +1625,19 @@ const steamImportedGames = [
     "steamAppId": 2210
   },
   {
+    "id": 15370,
+    "name": "Heroes of Might & Magic V: Tribes of the East",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Nival",
+    "rating": 7.0,
+    "popularity": 3107,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/15370/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 15370
+  },
+  {
     "id": 6120,
     "name": "Shank",
     "genre": "Другое",
@@ -1092,6 +1677,32 @@ const steamImportedGames = [
     "steamAppId": 3900
   },
   {
+    "id": 13530,
+    "name": "Prince of Persia: The Two Thrones™",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Ubisoft Montreal",
+    "rating": 8.5,
+    "popularity": 2769,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/13530/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 13530
+  },
+  {
+    "id": 19000,
+    "name": "Silent Hill Homecoming",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Double Helix Games",
+    "rating": 6.4,
+    "popularity": 2709,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/19000/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 19000
+  },
+  {
     "id": 4850,
     "name": "Cossacks: Back to War",
     "genre": "Другое",
@@ -1103,6 +1714,19 @@ const steamImportedGames = [
     "source": "steam-import",
     "catalogSource": "steam-import",
     "steamAppId": 4850
+  },
+  {
+    "id": 15320,
+    "name": "IL-2 Sturmovik: 1946",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "1C: Maddox Games",
+    "rating": 8.6,
+    "popularity": 2686,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/15320/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 15320
   },
   {
     "id": 7600,
@@ -1142,6 +1766,19 @@ const steamImportedGames = [
     "source": "steam-import",
     "catalogSource": "steam-import",
     "steamAppId": 8080
+  },
+  {
+    "id": 15210,
+    "name": "Silent Hunter® III",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Ubisoft",
+    "rating": 9.0,
+    "popularity": 2575,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/15210/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 15210
   },
   {
     "id": 2400,
@@ -1209,6 +1846,19 @@ const steamImportedGames = [
     "steamAppId": 1700
   },
   {
+    "id": 20530,
+    "name": "Red Faction",
+    "genre": "Другое",
+    "year": 2001,
+    "studio": "Volition",
+    "rating": 7.8,
+    "popularity": 2456,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/20530/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 20530
+  },
+  {
     "id": 40,
     "name": "Deathmatch Classic",
     "genre": "Другое",
@@ -1261,6 +1911,19 @@ const steamImportedGames = [
     "steamAppId": 9350
   },
   {
+    "id": 15390,
+    "name": "Brothers in Arms: Hell's Highway™",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Gearbox Software",
+    "rating": 7.9,
+    "popularity": 2341,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/15390/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 15390
+  },
+  {
     "id": 2640,
     "name": "Call of Duty: United Offensive",
     "genre": "Другое",
@@ -1287,6 +1950,19 @@ const steamImportedGames = [
     "steamAppId": 8170
   },
   {
+    "id": 15700,
+    "name": "Oddworld: Abe's Oddysee®",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Oddworld Inhabitants",
+    "rating": 0,
+    "popularity": 2253,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/15700/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 15700
+  },
+  {
     "id": 6920,
     "name": "Deus Ex: Invisible War",
     "genre": "Другое",
@@ -1298,6 +1974,32 @@ const steamImportedGames = [
     "source": "steam-import",
     "catalogSource": "steam-import",
     "steamAppId": 6920
+  },
+  {
+    "id": 16730,
+    "name": "Legendary",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Spark Unlimited",
+    "rating": 5.0,
+    "popularity": 2205,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/16730/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 16730
+  },
+  {
+    "id": 15190,
+    "name": "Brothers in Arms: Road to Hill 30™",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Gearbox Software",
+    "rating": 8.7,
+    "popularity": 2130,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/15190/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 15190
   },
   {
     "id": 2610,
@@ -1324,6 +2026,71 @@ const steamImportedGames = [
     "source": "steam-import",
     "catalogSource": "steam-import",
     "steamAppId": 2820
+  },
+  {
+    "id": 17440,
+    "name": "SPORE™ Creepy & Cute Parts Pack",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Maxis™",
+    "rating": 5.3,
+    "popularity": 2066,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/17440/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 17440
+  },
+  {
+    "id": 16720,
+    "name": "Velvet Assassin",
+    "genre": "Другое",
+    "year": 2009,
+    "studio": "Replay Studios",
+    "rating": 6.1,
+    "popularity": 2057,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/16720/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 16720
+  },
+  {
+    "id": 12710,
+    "name": "Overlord™: Raising Hell",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Triumph Studios",
+    "rating": 0,
+    "popularity": 2029,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/12710/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 12710
+  },
+  {
+    "id": 15080,
+    "name": "Rayman Raving Rabbids™",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Ubisoft Bulgaria, Ubisoft Montpellier",
+    "rating": 5.8,
+    "popularity": 2007,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/15080/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 15080
+  },
+  {
+    "id": 19830,
+    "name": "Tom Clancy's Rainbow Six® 3 Gold",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Red Storm Entertainment, Ubisoft Montreal",
+    "rating": 8.5,
+    "popularity": 1944,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/19830/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 19830
   },
   {
     "id": 7110,
@@ -1365,6 +2132,19 @@ const steamImportedGames = [
     "steamAppId": 6510
   },
   {
+    "id": 13580,
+    "name": "Tom Clancy's Splinter Cell Double Agent®",
+    "genre": "Другое",
+    "year": 2009,
+    "studio": "Ubisoft Montreal",
+    "rating": 8.0,
+    "popularity": 1850,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/13580/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 13580
+  },
+  {
     "id": 7800,
     "name": "Stubbs the Zombie in Rebel Without a Pulse",
     "genre": "Другое",
@@ -1402,6 +2182,84 @@ const steamImportedGames = [
     "source": "steam-import",
     "catalogSource": "steam-import",
     "steamAppId": 6200
+  },
+  {
+    "id": 13540,
+    "name": "Tom Clancy's Rainbow Six® Vegas",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Ubisoft Montreal",
+    "rating": 8.5,
+    "popularity": 1685,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/13540/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 13540
+  },
+  {
+    "id": 15300,
+    "name": "Tom Clancy's Ghost Recon®",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Red Storm Entertainment",
+    "rating": 8.0,
+    "popularity": 1655,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/15300/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 15300
+  },
+  {
+    "id": 20540,
+    "name": "Company of Heroes: Tales of Valor",
+    "genre": "Другое",
+    "year": 2009,
+    "studio": "Relic Entertainment",
+    "rating": 7.0,
+    "popularity": 1654,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/20540/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 20540
+  },
+  {
+    "id": 17710,
+    "name": "Nuclear Dawn",
+    "genre": "Другое",
+    "year": 2011,
+    "studio": "GameConnect, InterWave Studios",
+    "rating": 7.1,
+    "popularity": 1625,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/17710/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 17710
+  },
+  {
+    "id": 15750,
+    "name": "Oddworld: Stranger's Wrath HD",
+    "genre": "Другое",
+    "year": 2010,
+    "studio": "Oddworld Inhabitants",
+    "rating": 0,
+    "popularity": 1557,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/15750/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 15750
+  },
+  {
+    "id": 15710,
+    "name": "Oddworld: Abe's Exoddus®",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Oddworld Inhabitants",
+    "rating": 0,
+    "popularity": 1522,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/15710/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 15710
   },
   {
     "id": 1200,
@@ -1495,8 +2353,34 @@ const steamImportedGames = [
     "steamAppId": 7620
   },
   {
+    "id": 10270,
+    "name": "Disciples III: Reincarnation",
+    "genre": "Другое",
+    "year": 2014,
+    "studio": "Akella",
+    "rating": 0,
+    "popularity": 1320,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/10270/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 10270
+  },
+  {
+    "id": 16810,
+    "name": "Sid Meier's Civilization IV: Colonization",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Firaxis Games",
+    "rating": 8.3,
+    "popularity": 1309,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/16810/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 16810
+  },
+  {
     "id": 1630,
-    "name": "Disciples II: Rise of the Elves ",
+    "name": "Disciples II: Rise of the Elves",
     "genre": "Другое",
     "year": 2006,
     "studio": "Strategy First",
@@ -1521,6 +2405,19 @@ const steamImportedGames = [
     "steamAppId": 8600
   },
   {
+    "id": 11190,
+    "name": "Sherlock Holmes versus Jack the Ripper",
+    "genre": "Другое",
+    "year": 2009,
+    "studio": "Frogwares",
+    "rating": 7.3,
+    "popularity": 1247,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/11190/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 11190
+  },
+  {
     "id": 2500,
     "name": "Shadowgrounds",
     "genre": "Другое",
@@ -1532,6 +2429,19 @@ const steamImportedGames = [
     "source": "steam-import",
     "catalogSource": "steam-import",
     "steamAppId": 2500
+  },
+  {
+    "id": 11390,
+    "name": "Crash Time 2",
+    "genre": "Другое",
+    "year": 2009,
+    "studio": "Неизвестная студия",
+    "rating": 0,
+    "popularity": 1175,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/11390/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 11390
   },
   {
     "id": 6040,
@@ -1586,6 +2496,19 @@ const steamImportedGames = [
     "steamAppId": 1300
   },
   {
+    "id": 10130,
+    "name": "TimeShift™",
+    "genre": "Другое",
+    "year": 2009,
+    "studio": "Saber Interactive",
+    "rating": 7.1,
+    "popularity": 1150,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/10130/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 10130
+  },
+  {
     "id": 7610,
     "name": "Railroad Tycoon 3",
     "genre": "Другое",
@@ -1597,6 +2520,32 @@ const steamImportedGames = [
     "source": "steam-import",
     "catalogSource": "steam-import",
     "steamAppId": 7610
+  },
+  {
+    "id": 19800,
+    "name": "Brothers in Arms: Earned in Blood™",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Gearbox Software",
+    "rating": 8.4,
+    "popularity": 1137,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/19800/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 19800
+  },
+  {
+    "id": 15200,
+    "name": "Silent Hunter®: Wolves of the Pacific",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Ubisoft Romania",
+    "rating": 7.9,
+    "popularity": 1130,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/15200/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 15200
   },
   {
     "id": 6300,
@@ -1625,6 +2574,19 @@ const steamImportedGames = [
     "steamAppId": 4890
   },
   {
+    "id": 21010,
+    "name": "Watchmen: The End is Nigh",
+    "genre": "Другое",
+    "year": 2009,
+    "studio": "Deadline Games",
+    "rating": 6.1,
+    "popularity": 1058,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/21010/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 21010
+  },
+  {
     "id": 7510,
     "name": "X-Blades",
     "genre": "Другое",
@@ -1649,6 +2611,45 @@ const steamImportedGames = [
     "source": "steam-import",
     "catalogSource": "steam-import",
     "steamAppId": 8400
+  },
+  {
+    "id": 12500,
+    "name": "PuzzleQuest: Challenge of the Warlords",
+    "genre": "Другое",
+    "year": 2008,
+    "studio": "Infinite Interactive",
+    "rating": 8.4,
+    "popularity": 1029,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/12500/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 12500
+  },
+  {
+    "id": 20550,
+    "name": "Red Faction II",
+    "genre": "Другое",
+    "year": 2009,
+    "studio": "Volition",
+    "rating": 6.4,
+    "popularity": 1029,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/20550/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 20550
+  },
+  {
+    "id": 15740,
+    "name": "Oddworld: Munch's Oddysee",
+    "genre": "Другое",
+    "year": 2010,
+    "studio": "Oddworld Inhabitants",
+    "rating": 0,
+    "popularity": 1021,
+    "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/15740/library_600x900.jpg",
+    "source": "steam-import",
+    "catalogSource": "steam-import",
+    "steamAppId": 15740
   },
   {
     "id": 6420,
