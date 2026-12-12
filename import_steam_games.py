@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import re
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -105,6 +106,18 @@ def year(data):
     return int(match.group()) if match else 0
 
 
+def cover_url(appid, data):
+    portrait = f"https://cdn.cloudflare.steamstatic.com/steam/apps/{appid}/library_600x900.jpg"
+    try:
+        request = urllib.request.Request(portrait, method="HEAD", headers=HEADERS)
+        with urllib.request.urlopen(request, timeout=10) as response:
+            if response.headers.get("Content-Type", "").lower().startswith("image/"):
+                return portrait
+    except Exception:
+        pass
+    return data.get("header_image") or f"https://cdn.cloudflare.steamstatic.com/steam/apps/{appid}/header.jpg"
+
+
 def convert(app, data, minimum):
     if data.get("type") != "game":
         return None, "not a game"
@@ -125,12 +138,13 @@ def convert(app, data, minimum):
         "studio": ", ".join(data.get("developers") or []) or "Неизвестная студия",
         "rating": round(float(score) / 10, 1) if score else 0,
         "popularity": popularity,
-        "cover": f"https://cdn.cloudflare.steamstatic.com/steam/apps/{appid}/library_600x900.jpg",
+        "cover": cover_url(appid, data),
         "source": "steam-import", "catalogSource": "steam-import", "steamAppId": appid,
     }, "added"
 
 
 def main():
+    sys.stdout.reconfigure(errors="replace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, default=500)
     parser.add_argument("--delay-ms", type=int, default=1500)
