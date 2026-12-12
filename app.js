@@ -112,7 +112,10 @@ if (typeof userLibraryGames !== 'undefined')
     });
 if (typeof steamImportedGames !== 'undefined')
   for (const game of steamImportedGames)
-    if (!games.some(existing => (game.steamAppId && String(existing.steamAppId || existing.id) === String(game.steamAppId)) || existing.name.trim().toLowerCase() === game.name.trim().toLowerCase())) games.push(game);
+    if (!games.some(existing =>
+      (game.steamAppId && String(existing.steamAppId || existing.id) === String(game.steamAppId)) ||
+      existing.name.trim().toLowerCase() === game.name.trim().toLowerCase()
+    )) games.push(game);
 
 function readStored(key) {
   try {
@@ -215,7 +218,22 @@ try {
   if (localStorage.getItem('gametier-theme') === 'dark') document.body.classList.add('dark')
 } catch {}
 const publicCover = g => g.cover && !/^(?:covers\/|fortnite-cover\.)/i.test(g.cover) ? g.cover : '';
-const cover = g => publicCover(g) || (g.steamAppId ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${g.steamAppId}/library_600x900.jpg` : g.genre === 'Дополнения' ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${g.id}/header.jpg` : g.source ? `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><rect width="600" height="800" fill="#29302b"/><circle cx="485" cy="120" r="150" fill="#507663"/><path d="M0 590L600 290V800H0Z" fill="#202521"/><text x="45" y="680" fill="white" font-family="Arial" font-size="76" font-weight="700">${g.name.split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase()}</text></svg>`)}` : `https://cdn.cloudflare.steamstatic.com/steam/apps/${g.id}/library_600x900.jpg`);
+const cover = g => {
+  const publicImage = publicCover(g);
+  if (publicImage) return publicImage;
+  if (g.steamAppId) return `https://cdn.cloudflare.steamstatic.com/steam/apps/${g.steamAppId}/library_600x900.jpg`;
+  if (g.genre === 'Дополнения') return `https://cdn.cloudflare.steamstatic.com/steam/apps/${g.id}/header.jpg`;
+  if (!g.source) return `https://cdn.cloudflare.steamstatic.com/steam/apps/${g.id}/library_600x900.jpg`;
+
+  const initials = g.name.split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800">
+    <rect width="600" height="800" fill="#29302b"/>
+    <circle cx="485" cy="120" r="150" fill="#507663"/>
+    <path d="M0 590L600 290V800H0Z" fill="#202521"/>
+    <text x="45" y="680" fill="white" font-family="Arial" font-size="76" font-weight="700">${initials}</text>
+  </svg>`;
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+};
 const coverFallback = g => g.genre === 'Дополнения' && g.parentId ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${g.parentId}/library_600x900.jpg` : '';
 
 function fallbackCover(img) {
@@ -352,18 +370,21 @@ function changeView(next) {
   $('#editor').hidden = next !== 'editor';
   $('#mine').hidden = next !== 'mine';
   $('#profile').hidden = next !== 'profile';
-  $('#catalog').hidden = next === 'mine' || next === 'profile';
+  $('#calendar').hidden = next !== 'calendar';
+  $('#catalog').hidden = next === 'mine' || next === 'profile' || next === 'calendar';
   $('#breadcrumb').textContent = ({
     home: 'Главная',
     catalog: 'Каталог игр',
     mine: 'Мои тир-листы',
     editor: 'Редактор тир-листа',
+    calendar: 'Игровой календарь',
     profile: 'Профиль'
   })[next];
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.view === next));
   $('#catalog-heading').firstChild.textContent = next === 'editor' ? 'Библиотека игр ' : next === 'catalog' ? 'Все игры ' : 'Популярные игры ';
   if (next === 'mine') renderSaved();
   if (next === 'profile') renderProfile();
+  if (next === 'calendar') renderCalendar();
   renderFilters();
   renderGames();
   window.scrollTo({
@@ -385,7 +406,12 @@ function create(genre = 'Все игры') {
 }
 
 function personalGameIds() {
-  return new Set([...Object.keys(gameStatuses), ...completedGames.map(item => String(item.gameId)), ...Object.values(tiers).flat().map(String), ...saved.flatMap(item => Object.values(item.tiers || {}).flat().map(String))])
+  return new Set([
+    ...Object.keys(gameStatuses),
+    ...completedGames.map(item => String(item.gameId)),
+    ...Object.values(tiers).flat().map(String),
+    ...saved.flatMap(item => Object.values(item.tiers || {}).flat().map(String))
+  ]);
 }
 
 function isPopularGame(game, personal = personalGameIds()) {
@@ -412,10 +438,18 @@ function renderFilters() {
   const personal = personalGameIds(),
     fullLibrary = view === 'catalog' || view === 'editor',
     visible = fullLibrary ? games : games.filter(game => isPopularGame(game, personal));
-  const preferred = ['Дополнения', 'RPG', 'Экшен', 'Приключения', 'Инди', 'Шутеры', 'Стратегии', 'Кооператив', 'Симуляторы', 'Хоррор', 'Песочницы', 'Головоломки', 'Гонки', 'Спорт', 'Казуальные', 'Онлайн'];
+  const preferred = [
+    'Дополнения', 'RPG', 'Экшен', 'Приключения', 'Инди', 'Шутеры', 'Стратегии',
+    'Кооператив', 'Симуляторы', 'Хоррор', 'Песочницы', 'Головоломки', 'Гонки',
+    'Спорт', 'Казуальные', 'Онлайн'
+  ];
   const available = new Set(visible.map(game => game.genre));
   if (games.some(game => game.genre === 'Дополнения')) available.add('Дополнения');
-  const genres = ['Все игры', ...preferred.filter(genre => available.has(genre)), ...[...available].filter(genre => !preferred.includes(genre) && genre !== 'Все игры').sort().slice(0, 6)];
+  const genres = [
+    'Все игры',
+    ...preferred.filter(genre => available.has(genre)),
+    ...[...available].filter(genre => !preferred.includes(genre) && genre !== 'Все игры').sort().slice(0, 6)
+  ];
   $('#filters').innerHTML = genres.map(g => `<button class="${filter===g?'selected':''}" data-filter="${g}">${g}</button>`).join('')
 }
 
@@ -426,10 +460,17 @@ function renderGames() {
     placed = Object.values(tiers).flat(),
     fullLibrary = view === 'catalog' || view === 'editor';
   let list = games.filter(g => {
-    const allowed = filter === 'Дополнения' ? g.genre === 'Дополнения' : (fullLibrary || isPopularGame(g, personal)) && g.genre !== 'Дополнения' && (filter === 'Все игры' || g.genre === filter);
+    const allowed = filter === 'Дополнения'
+      ? g.genre === 'Дополнения'
+      : (fullLibrary || isPopularGame(g, personal)) && g.genre !== 'Дополнения' &&
+        (filter === 'Все игры' || g.genre === filter);
     return allowed && (g.name.toLowerCase().includes(q) || g.studio.toLowerCase().includes(q)) && (view !== 'editor' || !placed.includes(g.id))
   });
-  if ($('#sort').value === 'popular') list.sort((a, b) => popularityOrder(a) - popularityOrder(b) || Number(b.popularity || 0) - Number(a.popularity || 0) || Number(b.rating) - Number(a.rating));
+  if ($('#sort').value === 'popular') {
+    list.sort((a, b) => popularityOrder(a) - popularityOrder(b) ||
+      Number(b.popularity || 0) - Number(a.popularity || 0) ||
+      Number(b.rating) - Number(a.rating));
+  }
   if ($('#sort').value === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
   const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
   currentPage = Math.min(Math.max(1, currentPage), totalPages);
@@ -437,15 +478,47 @@ function renderGames() {
   $('#game-count').textContent = fullLibrary ? `${games.filter(game=>game.genre!=='Дополнения').length} игр` : `${popular.length} популярных`;
   $('#results-label').textContent = `Найдено: ${list.length} · страница ${currentPage} из ${totalPages}`;
   $('#empty').hidden = list.length > 0;
-  $('#games').innerHTML = pageItems.map(g => `<button class="game-card" data-game="${g.id}" draggable="true" aria-label="${escapeHtml(g.name)} — подробности и добавление"><div class="cover"><img src="${cover(g)}" alt="${escapeHtml(g.name)}" loading="lazy" onerror="this.closest('.cover').classList.add('cover-missing');this.remove()"><span class="rating">${g.steamRank?`TOP ${g.steamRank}`:(Number(g.rating)>0?g.rating:'—')}</span><span class="add">＋</span></div><h3>${escapeHtml(g.name)}</h3><div class="game-meta"><span>${g.genre}</span><span>${g.year||g.studio}</span></div></button>`).join('');
+  $('#games').innerHTML = pageItems.map(g => `
+    <button class="game-card" data-game="${g.id}" draggable="true"
+      aria-label="${escapeHtml(g.name)} — подробности и добавление">
+      <div class="cover">
+        <img src="${cover(g)}" alt="${escapeHtml(g.name)}" loading="lazy"
+          onerror="this.closest('.cover').classList.add('cover-missing');this.remove()">
+        <span class="rating">${g.steamRank ? `TOP ${g.steamRank}` : (Number(g.rating) > 0 ? g.rating : '—')}</span>
+        <span class="add">＋</span>
+      </div>
+      <h3>${escapeHtml(g.name)}</h3>
+      <div class="game-meta"><span>${g.genre}</span><span>${g.year || g.studio}</span></div>
+    </button>`).join('');
   const visiblePages = [];
   for (let page = Math.max(1, currentPage - 2); page <= Math.min(totalPages, currentPage + 2); page++) visiblePages.push(page);
   $('#pagination').hidden = totalPages <= 1;
-  $('#pagination').innerHTML = `<button data-page="${currentPage-1}" ${currentPage===1?'disabled':''} aria-label="Предыдущая страница">←</button>${visiblePages.map(page=>`<button data-page="${page}" class="${page===currentPage?'active':''}">${page}</button>`).join('')}<span>${currentPage} / ${totalPages}</span><button data-page="${currentPage+1}" ${currentPage===totalPages?'disabled':''} aria-label="Следующая страница">→</button>`
+  $('#pagination').innerHTML = `
+    <button data-page="${currentPage - 1}" ${currentPage === 1 ? 'disabled' : ''}
+      aria-label="Предыдущая страница">←</button>
+    ${visiblePages.map(page => `<button data-page="${page}"
+      class="${page === currentPage ? 'active' : ''}">${page}</button>`).join('')}
+    <span>${currentPage} / ${totalPages}</span>
+    <button data-page="${currentPage + 1}" ${currentPage === totalPages ? 'disabled' : ''}
+      aria-label="Следующая страница">→</button>`;
 }
 
 function renderTiers() {
-  $('#tiers').innerHTML = rankConfig.map(rank => `<div class="tier" data-rank="${escapeHtml(rank.id)}"><div class="tier-label" style="background:${rank.color}"><strong>${escapeHtml(rank.name)}</strong><small>${escapeHtml(rank.label)}</small></div><div class="tier-content">${(tiers[rank.id]||[]).map(id=>{const g=games.find(g=>g.id===id);return g?`<img class="tier-game" src="${cover(g)}" data-fallback="${coverFallback(g)}" onerror="fallbackCover(this)" draggable="true" data-game="${id}" alt="${escapeHtml(g.name)}" title="${escapeHtml(g.name)} — открыть действия" tabindex="0" role="button">`:''}).join('')}</div></div>`).join('')
+  $('#tiers').innerHTML = rankConfig.map(rank => `
+    <div class="tier" data-rank="${escapeHtml(rank.id)}">
+      <div class="tier-label" style="background:${rank.color}">
+        <strong>${escapeHtml(rank.name)}</strong><small>${escapeHtml(rank.label)}</small>
+      </div>
+      <div class="tier-content">
+        ${(tiers[rank.id] || []).map(id => {
+          const g = games.find(game => game.id === id);
+          return g ? `<img class="tier-game" src="${cover(g)}"
+            data-fallback="${coverFallback(g)}" onerror="fallbackCover(this)"
+            draggable="true" data-game="${id}" alt="${escapeHtml(g.name)}"
+            title="${escapeHtml(g.name)} — открыть действия" tabindex="0" role="button">` : '';
+        }).join('')}
+      </div>
+    </div>`).join('');
 }
 
 function put(id, rank) {
@@ -462,8 +535,30 @@ function detail(id, fromTier = false) {
   const currentStatus = gameStatuses[String(g.id)] || '',
     pickerRanks = view === 'editor' ? rankConfig : defaultRankConfig,
     popularity = g.steamRank ? `TOP ${g.steamRank} в Steam Most Played` : (Number(g.rating) > 0 ? `оценка ${g.rating} / 10` : 'без оценки');
-  const action = fromTier ? `<div class="tier-remove-panel"><button class="tier-remove-action" data-remove-tier="${escapeHtml(g.id)}">Удалить из тир-листа</button></div>` : `<p style="clear:both">В какой тир добавить игру?</p><div class="tier-picker">${pickerRanks.map(rank=>`<button style="background:${rank.color}" data-pick="${escapeHtml(rank.id)}" title="${escapeHtml(rank.label)}">${escapeHtml(rank.name)}</button>`).join('')}</div>`;
-  $('#game-detail').innerHTML = `<img src="${cover(g)}" data-fallback="${coverFallback(g)}" onerror="fallbackCover(this)" alt="${escapeHtml(g.name)}"><span class="kicker">${g.genre}</span><h2>${escapeHtml(g.name)}</h2><p>${g.studio}<br>${g.year} · ${popularity}</p><label class="game-status-control">Статус в моей библиотеке<select data-game-status="${escapeHtml(g.id)}" ${currentAccount()?'':'disabled'}><option value="">Без статуса</option>${Object.entries(statusLabels).map(([value,label])=>`<option value="${value}" ${currentStatus===value?'selected':''}>${label}</option>`).join('')}</select></label>${currentAccount()?'':'<small class="status-login-note">Войди в профиль, чтобы сохранять статусы.</small>'}${action}`;
+  const action = fromTier ? `
+    <div class="tier-remove-panel">
+      <button class="tier-remove-action" data-remove-tier="${escapeHtml(g.id)}">Удалить из тир-листа</button>
+    </div>` : `
+    <p style="clear:both">В какой тир добавить игру?</p>
+    <div class="tier-picker">${pickerRanks.map(rank => `
+      <button style="background:${rank.color}" data-pick="${escapeHtml(rank.id)}"
+        title="${escapeHtml(rank.label)}">${escapeHtml(rank.name)}</button>`).join('')}
+    </div>`;
+  $('#game-detail').innerHTML = `
+    <img src="${cover(g)}" data-fallback="${coverFallback(g)}"
+      onerror="fallbackCover(this)" alt="${escapeHtml(g.name)}">
+    <span class="kicker">${g.genre}</span>
+    <h2>${escapeHtml(g.name)}</h2>
+    <p>${g.studio}<br>${g.year} · ${popularity}</p>
+    <label class="game-status-control">Статус в моей библиотеке
+      <select data-game-status="${escapeHtml(g.id)}" ${currentAccount() ? '' : 'disabled'}>
+        <option value="">Без статуса</option>
+        ${Object.entries(statusLabels).map(([value, label]) => `
+          <option value="${value}" ${currentStatus === value ? 'selected' : ''}>${label}</option>`).join('')}
+      </select>
+    </label>
+    ${currentAccount() ? '' : '<small class="status-login-note">Войди в профиль, чтобы сохранять статусы.</small>'}
+    ${action}`;
   $('#game-dialog').showModal()
 }
 
@@ -663,7 +758,10 @@ $('#reset').onclick = () => {
   window.addEventListener('keydown', undo)
 };
 $('#export').onclick = () => {
-  const text = $('#list-title').value + '\n\n' + rankConfig.map(rank => `${rank.name} — ${rank.label}\n${(tiers[rank.id]||[]).map(id=>games.find(g=>g.id===id)?.name).join('\n')||'—'}`).join('\n\n');
+  const text = $('#list-title').value + '\n\n' + rankConfig.map(rank =>
+    `${rank.name} — ${rank.label}\n${(tiers[rank.id] || [])
+      .map(id => games.find(g => g.id === id)?.name).join('\n') || '—'}`
+  ).join('\n\n');
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([text], {
     type: 'text/plain;charset=utf-8'
@@ -676,7 +774,15 @@ $('#export').onclick = () => {
 
 function listCard(s) {
   const isDraft = s.status === 'draft';
-  return `<article class="saved-card"><span class="kicker">${escapeHtml(s.date)} <b class="status-badge ${isDraft?'draft':''}">${isDraft?'В РАБОТЕ':'ГОТОВО'}</b></span><h3>${escapeHtml(s.title)}</h3><p>${Object.values(s.tiers).flat().length} игр · сохранено локально</p><button class="primary" data-open="${escapeHtml(s.id)}">Открыть</button><button class="secondary" data-delete="${escapeHtml(s.id)}">Удалить</button></article>`
+  return `<article class="saved-card">
+    <span class="kicker">${escapeHtml(s.date)}
+      <b class="status-badge ${isDraft ? 'draft' : ''}">${isDraft ? 'В РАБОТЕ' : 'ГОТОВО'}</b>
+    </span>
+    <h3>${escapeHtml(s.title)}</h3>
+    <p>${Object.values(s.tiers).flat().length} игр · сохранено локально</p>
+    <button class="primary" data-open="${escapeHtml(s.id)}">Открыть</button>
+    <button class="secondary" data-delete="${escapeHtml(s.id)}">Удалить</button>
+  </article>`;
 }
 
 function renderSaved() {
@@ -701,7 +807,26 @@ function applyProfile() {
 }
 
 function installStatusUI() {
-  $('#profile-content').insertAdjacentHTML('beforeend', `<section class="status-panel"><div class="completion-head status-head"><div><span class="kicker">МОЯ КОЛЛЕКЦИЯ</span><h2>Статусы игр</h2><p>Отмечай, что хочешь пройти, во что играешь и что уже завершено.</p></div><strong id="status-count">0</strong></div><div class="status-filters"><button class="active" data-status-filter="all">Все</button>${Object.entries(statusLabels).map(([value,label])=>`<button data-status-filter="${value}">${label}</button>`).join('')}</div><div id="status-library" class="status-library"></div><div id="status-empty" class="profile-empty">В коллекции пока нет игр. Открой карточку игры и выбери статус.</div></section>`)
+  $('#profile-content').insertAdjacentHTML('beforeend', `
+    <section class="status-panel">
+      <div class="completion-head status-head">
+        <div>
+          <span class="kicker">МОЯ КОЛЛЕКЦИЯ</span>
+          <h2>Статусы игр</h2>
+          <p>Отмечай, что хочешь пройти, во что играешь и что уже завершено.</p>
+        </div>
+        <strong id="status-count">0</strong>
+      </div>
+      <div class="status-filters">
+        <button class="active" data-status-filter="all">Все</button>
+        ${Object.entries(statusLabels).map(([value, label]) =>
+          `<button data-status-filter="${value}">${label}</button>`).join('')}
+      </div>
+      <div id="status-library" class="status-library"></div>
+      <div id="status-empty" class="profile-empty">
+        В коллекции пока нет игр. Открой карточку игры и выбери статус.
+      </div>
+    </section>`);
 }
 
 function persistStatuses() {
@@ -733,16 +858,48 @@ function renderStatusCollection() {
   const visible = statusFilter === 'all' ? entries : entries.filter(item => item.status === statusFilter);
   $('#status-count').textContent = entries.length;
   $('#status-empty').hidden = Boolean(visible.length);
-  library.innerHTML = visible.map(({
-    game,
-    status
-  }) => `<article class="status-card"><img src="${cover(game)}" alt="${escapeHtml(game.name)}" onerror="this.remove()"><div><strong>${escapeHtml(game.name)}</strong><span>${escapeHtml(game.genre)} · ${game.year||'год не указан'}</span><b class="game-status-badge status-${status}">${statusLabels[status]}</b></div><button data-status-remove="${escapeHtml(game.id)}" aria-label="Убрать ${escapeHtml(game.name)} из коллекции">×</button></article>`).join('')
+  library.innerHTML = visible.map(({ game, status }) => `
+    <article class="status-card">
+      <img src="${cover(game)}" alt="${escapeHtml(game.name)}" onerror="this.remove()">
+      <div>
+        <strong>${escapeHtml(game.name)}</strong>
+        <span>${escapeHtml(game.genre)} · ${game.year || 'год не указан'}</span>
+        <b class="game-status-badge status-${status}">${statusLabels[status]}</b>
+      </div>
+      <button data-status-remove="${escapeHtml(game.id)}"
+        aria-label="Убрать ${escapeHtml(game.name)} из коллекции">×</button>
+    </article>`).join('');
 }
 
 function installCompletionUI() {
   const stats = $('.profile-stats');
   stats.insertAdjacentHTML('beforeend', '<div><strong id="stat-completed">0</strong><span>пройдено</span></div>');
-  $('#profile-content').insertAdjacentHTML('beforeend', `<section class="completion-panel"><div class="completion-head"><div><span class="kicker">ИГРОВОЙ ДНЕВНИК</span><h2>Пройденные игры</h2><p>Записывай, во что играл и когда дошёл до финала.</p></div></div><form id="completion-form" class="completion-form"><label>Игра<input id="completed-game" name="game" list="game-options" required autocomplete="off" placeholder="Начни вводить название"></label><datalist id="game-options"></datalist><label>Дата прохождения<input id="completed-date" name="date" type="date" required></label><button class="primary" type="submit">Добавить</button></form><div class="completion-table-wrap"><table id="completed-table" class="completion-table"><thead><tr><th>Игра</th><th>Жанр</th><th>Дата</th><th></th></tr></thead><tbody id="completed-body"></tbody></table><div id="completed-empty" class="profile-empty">Дневник пока пуст. Добавь первую пройденную игру.</div></div></section>`);
+  $('#profile-content').insertAdjacentHTML('beforeend', `
+    <section class="completion-panel">
+      <div class="completion-head"><div>
+        <span class="kicker">ИГРОВОЙ ДНЕВНИК</span>
+        <h2>Пройденные игры</h2>
+        <p>Записывай, во что играл и когда дошёл до финала.</p>
+      </div></div>
+      <form id="completion-form" class="completion-form">
+        <label>Игра
+          <input id="completed-game" name="game" list="game-options" required autocomplete="off"
+            placeholder="Начни вводить название">
+        </label>
+        <datalist id="game-options"></datalist>
+        <label>Дата прохождения<input id="completed-date" name="date" type="date" required></label>
+        <button class="primary" type="submit">Добавить</button>
+      </form>
+      <div class="completion-table-wrap">
+        <table id="completed-table" class="completion-table">
+          <thead><tr><th>Игра</th><th>Жанр</th><th>Дата</th><th></th></tr></thead>
+          <tbody id="completed-body"></tbody>
+        </table>
+        <div id="completed-empty" class="profile-empty">
+          Дневник пока пуст. Добавь первую пройденную игру.
+        </div>
+      </div>
+    </section>`);
   const names = [...new Set(games.filter(game => game.genre !== 'Дополнения').map(game => game.name))].sort((a, b) => a.localeCompare(b));
   $('#game-options').innerHTML = names.map(name => `<option value="${escapeHtml(name)}"></option>`).join('');
   const now = new Date();
@@ -767,7 +924,13 @@ function renderCompleted() {
     const game = games.find(entry => String(entry.id) === String(item.gameId));
     const genre = item.genre || game?.genre || 'Другое';
     const date = item.date ? new Date(`${item.date}T12:00:00`).toLocaleDateString('ru-RU') : '—';
-    return `<tr><td><strong>${escapeHtml(item.name)}</strong></td><td>${escapeHtml(genre)}</td><td>${escapeHtml(date)}</td><td><button class="completion-delete" data-completed-delete="${escapeHtml(item.id)}" aria-label="Удалить ${escapeHtml(item.name)}">×</button></td></tr>`
+    return `<tr>
+      <td><strong>${escapeHtml(item.name)}</strong></td>
+      <td>${escapeHtml(genre)}</td>
+      <td>${escapeHtml(date)}</td>
+      <td><button class="completion-delete" data-completed-delete="${escapeHtml(item.id)}"
+        aria-label="Удалить ${escapeHtml(item.name)}">×</button></td>
+    </tr>`;
   }).join('')
 }
 
@@ -800,11 +963,38 @@ function installRankEditor() {
   button.id = 'rank-settings';
   button.textContent = 'Настроить ранги';
   $('.editor-actions').prepend(button);
-  document.body.insertAdjacentHTML('beforeend', `<dialog id="rank-dialog" class="form-dialog rank-dialog"><button class="dialog-close icon-button" data-close="rank-dialog" aria-label="Закрыть">×</button><span class="kicker">ШАБЛОН ТИР-ЛИСТА</span><h2>Настроить ранги</h2><p>Меняй названия, подписи и цвета. Игры из удалённого ряда вернутся в библиотеку.</p><form id="rank-form"><div id="rank-rows"></div><div class="rank-dialog-actions"><button type="button" class="secondary" id="rank-defaults">По умолчанию</button><button type="button" class="secondary" id="rank-add">＋ Добавить ряд</button><button type="submit" class="primary">Применить</button></div></form></dialog>`)
+  document.body.insertAdjacentHTML('beforeend', `
+    <dialog id="rank-dialog" class="form-dialog rank-dialog">
+      <button class="dialog-close icon-button" data-close="rank-dialog" aria-label="Закрыть">×</button>
+      <span class="kicker">ШАБЛОН ТИР-ЛИСТА</span>
+      <h2>Настроить ранги</h2>
+      <p>Меняй названия, подписи и цвета. Игры из удалённого ряда вернутся в библиотеку.</p>
+      <form id="rank-form">
+        <div id="rank-rows"></div>
+        <div class="rank-dialog-actions">
+          <button type="button" class="secondary" id="rank-defaults">По умолчанию</button>
+          <button type="button" class="secondary" id="rank-add">＋ Добавить ряд</button>
+          <button type="submit" class="primary">Применить</button>
+        </div>
+      </form>
+    </dialog>`);
 }
 
 function rankRow(rank) {
-  return `<div class="rank-edit-row" data-rank-id="${escapeHtml(rank.id)}"><input class="rank-color" type="color" value="${escapeHtml(rank.color)}" aria-label="Цвет ранга"><label>Название<input class="rank-name" maxlength="8" required value="${escapeHtml(rank.name)}" placeholder="S"></label><label>Подпись<input class="rank-label-input" maxlength="32" value="${escapeHtml(rank.label)}" placeholder="Легендарно"></label><div class="rank-order"><button type="button" data-rank-up aria-label="Поднять ряд">↑</button><button type="button" data-rank-down aria-label="Опустить ряд">↓</button><button type="button" data-rank-remove aria-label="Удалить ряд">×</button></div></div>`
+  return `<div class="rank-edit-row" data-rank-id="${escapeHtml(rank.id)}">
+    <input class="rank-color" type="color" value="${escapeHtml(rank.color)}" aria-label="Цвет ранга">
+    <label>Название
+      <input class="rank-name" maxlength="8" required value="${escapeHtml(rank.name)}" placeholder="S">
+    </label>
+    <label>Подпись
+      <input class="rank-label-input" maxlength="32" value="${escapeHtml(rank.label)}" placeholder="Легендарно">
+    </label>
+    <div class="rank-order">
+      <button type="button" data-rank-up aria-label="Поднять ряд">↑</button>
+      <button type="button" data-rank-down aria-label="Опустить ряд">↓</button>
+      <button type="button" data-rank-remove aria-label="Удалить ряд">×</button>
+    </div>
+  </div>`;
 }
 
 function renderRankEditor(config = rankConfig) {
